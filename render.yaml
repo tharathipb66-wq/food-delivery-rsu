@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: food-delivery-rsu
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: app
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIDB_HOST
+        sync: false
+      - key: TIDB_PORT
+        value: "4000"
+      - key: TIDB_USER
+        sync: false
+      - key: TIDB_PASSWORD
+        sync: false
+      - key: TIDB_DATABASE
+        value: foodrsu
+      - key: TIDB_CA
+        value: isrgrootx1.pem

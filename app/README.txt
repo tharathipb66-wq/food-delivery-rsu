@@ -1,7 +1,7 @@
 FOODRSU Demo
 
 Run on Windows PowerShell:
-  cd "6604956 dit205\app"
+  cd app
   $env:PORT=3001
   npm start
 
@@ -26,3 +26,17 @@ Demo accounts (password: 123456):
 
 The users.password_hash column stores one-way scrypt hashes, not plaintext
 passwords. The login API verifies the submitted password against this hash.
+
+Deploy publicly on Render:
+  1. In the Render Dashboard, create a Blueprint from this GitHub repository.
+     Render reads render.yaml from the repository root.
+  2. Enter TIDB_HOST, TIDB_USER, and TIDB_PASSWORD from the TiDB Cloud
+     connection settings when prompted. Keep these values in Render's
+     environment settings; never commit them or share them in chat.
+  3. In TiDB Cloud, allow the outbound IP ranges shown under the Render
+     service's Connect > Outbound settings. Do not allow all public IPs.
+  4. After the deploy succeeds, open the public URL shown in Render.
+
+The Render service uses the Singapore region and Free plan. Free services can
+spin down when idle. This demo uses the existing TiDB Cloud database; anyone
+with the public URL can use the demo accounts listed above.
