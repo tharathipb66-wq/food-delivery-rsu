@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOODRSU — อร่อยได้ทุกมื้อ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-page" id="loginPage">
+    <section class="login-brand">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FOOD<span>RSU</span></span></a>
+      <div class="brand-copy">
+        <p class="eyebrow">มื้ออร่อยในรั้วมหาวิทยาลัย</p>
+        <h1>อาหารดี ส่งไว<br><em>ครบในรังสิต</em></h1>
+        <p>สั่งง่ายจากร้านโปรดรอบมหาวิทยาลัย<br>ติดตามออเดอร์ได้แบบเรียลไทม์</p>
+      </div>
+      <div class="delivery-art" aria-hidden="true"><div class="bag">FOOD</div><div class="road"></div></div>
+    </section>
+    <main class="login-panel">
+      <form class="login-card" id="loginForm">
+        <div class="mobile-brand"><span class="brand-mark">F</span> FOODRSU</div>
+        <p class="step">ยินดีต้อนรับกลับมา</p>
+        <h2>เข้าสู่ระบบ</h2>
+        <p class="muted">เลือกบัญชีตัวอย่างด้านล่างเพื่อทดลองใช้งาน</p>
+        <label for="username">อีเมลหรือชื่อผู้ใช้</label>
+        <input id="username" type="text" value="customer@rsu.ac.th" autocomplete="username" />
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" value="123456" autocomplete="current-password" />
+        <button class="primary" type="submit">เข้าสู่ระบบ <span>→</span></button>
+        <div class="demo-list">
+          <button type="button" data-role="customer">ลูกค้า</button>
+          <button type="button" data-role="merchant">ร้านค้า</button>
+          <button type="button" data-role="rider">ไรเดอร์</button>
+          <button type="button" data-role="admin">แอดมิน</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#"><span class="brand-mark">F</span><span>FOOD<span>RSU</span></span></a>
+      <nav id="roleNav"></nav>
+      <button class="logout" id="logoutBtn">↪ <span>ออกจากระบบ</span></button>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <div><p class="date" id="dateLabel"></p><h1 id="pageTitle"></h1></div>
+        <div class="profile"><div class="avatar" id="avatar">CU</div><div><b id="profileName"></b><small id="profileRole"></small></div></div>
+      </header>
+      <div id="roleView"></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    window.databaseStatus=fetch('/api/health').then(r=>r.json()).then(data=>{window.databaseStatusData=data;return data}).catch(()=>({connected:false}));
+  </script>
+</body>
+</html>
